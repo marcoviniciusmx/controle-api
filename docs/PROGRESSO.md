@@ -23,15 +23,15 @@ Tarefa: Projeto Controle — concurso Abacatão (DevClub), 2 repos: controle-api
 - [x] 3. Estrutura: `controle-api/` + `controle-frontend/` (package.json, .env.example, .gitignore, README)
 - [x] 4. API: servidor Express + WebSocket (salas, papéis, giroscópio, toques), auth Argon2id + rate-limit — testada com curl (health 200, auth 401)
 - [x] 5. Front: telas (landing cinematográfica, login, sala, apresentador, jogador), design system
-- [ ] 6. Reorganização inspirada no EmDiaPay (ver abaixo)  ← PRÓXIMA
-- [ ] 7. Testes, deploy, README e relatório final (direção criativa, TO-DO, requisitos, fluxo, arquitetura, telas, rotas, banco)
+- [x] 6. Reorganização inspirada no EmDiaPay (ver abaixo)
+- [ ] 7. Testes, deploy, README e relatório final (direção criativa, TO-DO, requisitos, fluxo, arquitetura, telas, rotas, banco)  ← PRÓXIMA
 
 ## Reorganização inspirada no EmDiaPay (23/12/2026)
 - EmDiaPay: raiz sem Git, dois repos separados (`EmDiaPay-api` e `EmDiaPay-frontend`), docs do projeto inteiro dentro da API, `src/app.js` + `src/server.js`, `domain/` + `lib/` + `jobs/`, front com `layouts/`, `context/`, `pages/` agrupadas por área e `docs/CONVENTIONS.md` em cada repo.
 - Controle hoje: um único Git na raiz, `src/index.js` com Express + WebSocket juntos, pastas `constants/`, `repositories/`, `validators/` ainda vazias, front sem `layouts/` nem `context/`.
-- Proposta adaptada (aguardando aprovação):
-  - [ ] 6.1. Decidir: manter 1 repo ou dividir em 2 (api + frontend, como EmDiaPay)
-  - [ ] 6.2. API: separar `app.js` (rotas/middlewares) de `server.js` (HTTP + WebSocket), mover `utils/` para `lib/`, criar `domain/` para regras de sala/papel/giroscópio
-  - [ ] 6.3. Front: criar `layouts/` (público, auth, sala), `context/` (auth), agrupar `pages/` por área (public, auth, app)
-  - [ ] 6.4. Docs: `docs/CONVENTIONS.md` em cada repo, README de cada projeto, `PROGRESSO.md` dentro da API
-  - [ ] 6.5. Conferir: testes da API + build do front após cada mudança
+- Concluída em 23/12/2026: 2 repos criados (`controle-api`, `controle-frontend`), raiz sem Git, `app.js`/`server.js`, `domain/` + `lib/`, `layouts/` + `context/`, `pages/` por área, docs dentro da API. Testes da API 5/5 e build do front conferidos.
+  - [x] 6.1. Decidir: dividir em 2 (api + frontend, como EmDiaPay)
+  - [x] 6.2. API: separar `app.js` (rotas/middlewares) de `server.js` (HTTP + WebSocket), mover `utils/` para `lib/`, criar `domain/` para regras de sala/papel/giroscópio
+  - [x] 6.3. Front: criar `layouts/` (público), `context/` (auth), agrupar `pages/` por área (public, auth, app)
+  - [x] 6.4. Docs: `docs/CONVENTIONS.md` em cada repo, README de cada projeto, `PROGRESSO.md` dentro da API
+  - [x] 6.5. Conferir: testes da API + build do front após cada mudança
