@@ -1,0 +1,31 @@
+{
+  "name": "controle-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Controle — API Node/Express + WebSocket (salas, papéis, giroscópio, toques).",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.108.2",
+    "argon2": "^0.41.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "ws": "^8.18.3",
+    "zod": "^4.6.7"
+  },
+  "allowScripts": {
+    "argon2@0.41.1": true
+  }
+}
