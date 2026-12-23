@@ -20,16 +20,30 @@ const supabase = createClient(url, serviceKey, {
 const email = 'teste@exemplo.com';
 const senha = 'teste1234';
 
-const { data, error } = await supabase.auth.admin.createUser({
-  email,
-  password: senha,
-  email_confirm: true,
-  user_metadata: { nome: 'Usuário de Teste' },
-});
+let usuarioId;
 
-if (error) {
-  console.error('Falha ao criar usuário:', error.message);
+const { data: existentes, error: erroBusca } = await supabase.auth.admin.listUsers();
+if (erroBusca) {
+  console.error('Falha ao buscar usuários:', erroBusca.message);
   process.exit(1);
+}
+const existente = existentes.users.find((u) => u.email === email);
+
+if (existente) {
+  usuarioId = existente.id;
+  console.log('Usuário já existe, reaproveitando:', email);
+} else {
+  const { data, error } = await supabase.auth.admin.createUser({
+    email,
+    password: senha,
+    email_confirm: true,
+    user_metadata: { nome: 'Usuário de Teste' },
+  });
+  if (error) {
+    console.error('Falha ao criar usuário:', error.message);
+    process.exit(1);
+  }
+  usuarioId = data.user.id;
 }
 
 const hash = await argon2.hash(senha, {
@@ -40,7 +54,7 @@ const hash = await argon2.hash(senha, {
 });
 
 const { error: erroPerfil } = await supabase.from('perfis').upsert({
-  id: data.user.id,
+  id: usuarioId,
   nome: 'Usuário de Teste',
   email,
   senha_hash: hash,
