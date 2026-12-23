@@ -15,7 +15,7 @@ npx supabase db push
 
 ## Usuário de teste
 
-Depois das migrations, com `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` no `.env`:
+Depois das migrations, com `SUPABASE_URL` e `SUPABASE_SECRET_KEY` no `.env`:
 
 ```bash
 npm run db:seed

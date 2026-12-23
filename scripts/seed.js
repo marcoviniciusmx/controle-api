@@ -3,13 +3,13 @@ import argon2 from 'argon2';
 import { createClient } from '@supabase/supabase-js';
 
 // Cria o usuário de teste: teste@exemplo.com / teste1234
-// Uso: npm run db:seed (precisa de SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no .env)
+// Uso: npm run db:seed (precisa de SUPABASE_URL e SUPABASE_SECRET_KEY no .env)
 
 const url = process.env.SUPABASE_URL;
-const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const serviceKey = process.env.SUPABASE_SECRET_KEY;
 
 if (!url || !serviceKey) {
-  console.error('Defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no .env');
+  console.error('Defina SUPABASE_URL e SUPABASE_SECRET_KEY no .env');
   process.exit(1);
 }
 

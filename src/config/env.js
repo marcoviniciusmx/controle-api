@@ -1,6 +1,6 @@
 import 'dotenv/config';
 
-const obrigatorias = ['PORT', 'JWT_SECRET', 'SUPABASE_URL', 'SUPABASE_ANON_KEY'];
+const obrigatorias = ['PORT', 'JWT_SECRET', 'SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY'];
 
 for (const chave of obrigatorias) {
   if (!process.env[chave]) {
@@ -18,6 +18,6 @@ export const env = {
     .map((v) => v.trim())
     .filter(Boolean),
   supabaseUrl: process.env.SUPABASE_URL || '',
-  supabaseAnonKey: process.env.SUPABASE_ANON_KEY || '',
-  supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || '',
+  supabasePublishableKey: process.env.SUPABASE_PUBLISHABLE_KEY || '',
+  supabaseSecretKey: process.env.SUPABASE_SECRET_KEY || '',
 };
