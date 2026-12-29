@@ -24,12 +24,28 @@ Tarefa: Projeto Controle — concurso Abacatão (DevClub), 2 repos: controle-api
 - [x] 4. API: servidor Express + WebSocket (salas, papéis, giroscópio, toques), auth Argon2id + rate-limit — testada com curl (health 200, auth 401)
 - [x] 5. Front: telas (landing cinematográfica, login, sala, apresentador, jogador), design system
 - [x] 6. Reorganização inspirada no EmDiaPay (ver abaixo)
-- [ ] 7. Funcional 100%: Sala com apresentador e jogador de verdade
-  - [ ] 7.1. Proxy `/ws` no Vite e conexão estável
-  - [ ] 7.2. Apresentador: slides avançam com inclinação, jogo com nave
-  - [ ] 7.3. Jogador: permissão de giroscópio, envio com limite de taxa, toque
-  - [ ] 7.4. Testes: domínio de sala, WebSocket, build do front
-- [ ] 8. Deploy e relatório final (direção criativa, TO-DO, requisitos, fluxo, arquitetura, telas, rotas, banco)  ← PRÓXIMA
+- [x] 7. Primeira versão da sala (substituída: a inclinação chegava zerada à tela)
+
+## Novo plano (24/12/2026)
+Meta: publicar até 25/01/2027 e postar no concurso antes da seleção de fevereiro.
+
+Decisões que substituem as anteriores: entrada por QR Code sem conta; 1 celular
+nos slides e até 4 no jogo; conta opcional (ranking, histórico e PDFs); visual
+de console de videogame, com as telas do Stitch em `reference/`.
+
+- [ ] 1. Provar o uau  ← ATUAL
+  - [x] 1.1. Sala por QR Code, sem login, com reconexão
+  - [x] 1.2. Inclinação corrigida e calibrada, em pé e deitado
+  - [x] 1.3. Testes da API, do movimento e de ponta a ponta com sensor simulado
+  - [ ] 1.4. Publicar API (Railway) e front (Vercel)
+  - [ ] 1.5. Testar em celular real, na rede móvel
+- [x] 2. Telas no Stitch (21 telas)
+- [ ] 3. Sistema visual e jornada
+- [ ] 4. Apresentação: exemplos, gesto, laser, cronômetro, notas e PDF
+- [ ] 5. Jogo: naves, ondas, chefe, som
+- [ ] 6. Conta: cadastro, ranking, histórico e PDFs salvos
+- [ ] 7. Qualidade: acessibilidade, segurança e aparelhos diferentes
+- [ ] 8. Concurso: README, vídeo e postagem
 
 ## Reorganização inspirada no EmDiaPay (23/12/2026)
 - EmDiaPay: raiz sem Git, dois repos separados (`EmDiaPay-api` e `EmDiaPay-frontend`), docs do projeto inteiro dentro da API, `src/app.js` + `src/server.js`, `domain/` + `lib/` + `jobs/`, front com `layouts/`, `context/`, `pages/` agrupadas por área e `docs/CONVENTIONS.md` em cada repo.
