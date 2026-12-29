@@ -38,4 +38,9 @@ npm test
 - `POST /api/auth/cadastro` — criar conta.
 - `POST /api/auth/login` — entrar.
 - `GET /api/auth/eu` — usuário logado (Bearer token).
-- `ws://host/ws?token=...` — sala em tempo real.
+- `ws://host/ws` — sala em tempo real, sem login. Mensagens `{ tipo, dados }`,
+  descritas em `src/websocket/mensagens.js`.
+
+As salas ficam em memória: rode a API em **uma única instância**. Em produção,
+defina `NODE_ENV=production` e `CORS_ORIGINS` com a URL do front; o WebSocket
+recusa outras origens.
