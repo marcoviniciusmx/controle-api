@@ -183,13 +183,13 @@ describe('Salas por WebSocket', () => {
   });
 
   it('em produção, recusa origens fora da lista', async () => {
-    const original = env.nodeEnv;
-    env.nodeEnv = 'production';
+    const original = env.producao;
+    env.producao = true;
     try {
       await assert.rejects(abrir({ origin: 'https://site-estranho.com' }));
       await abrir({ origin: env.corsOrigins[0] });
     } finally {
-      env.nodeEnv = original;
+      env.producao = original;
     }
   });
 });

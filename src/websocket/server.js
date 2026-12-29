@@ -1,5 +1,6 @@
 import { WebSocketServer } from 'ws';
 import { env } from '../config/env.js';
+import { lerIp } from '../lib/ip.js';
 import {
   buscarJogadorPorChave,
   chavesIguais,
@@ -27,15 +28,8 @@ function enviar(ws, tipo, dados) {
   if (ws && ws.readyState === ws.OPEN) ws.send(escreverMensagem(tipo, dados));
 }
 
-function lerIp(req) {
-  // Em produção há um proxy na frente (Railway); o último IP é o que ele anexou.
-  const encaminhado = req.headers['x-forwarded-for'];
-  if (env.nodeEnv === 'production' && encaminhado) return encaminhado.split(',').at(-1).trim();
-  return req.socket.remoteAddress;
-}
-
 function origemPermitida(origem) {
-  return env.nodeEnv !== 'production' || env.corsOrigins.includes(origem);
+  return !env.producao || env.corsOrigins.includes(origem);
 }
 
 export function iniciarWebSocket(server, opcoes = {}) {
